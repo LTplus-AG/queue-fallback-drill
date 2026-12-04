@@ -1,0 +1,21 @@
+name: Merge-group required checks
+# merge_group-only stubs for the checks that only run at PR level,
+# mirroring ifc-lite's merge-group-required-checks.yml.
+on:
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+jobs:
+  review-signal:
+    name: PR review signal
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'satisfied at PR level'
+  cla:
+    name: CLA
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'CLA satisfied at PR level (status) - check-run twin for merge_group'

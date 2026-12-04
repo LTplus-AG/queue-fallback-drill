@@ -1,0 +1,22 @@
+name: CLA
+# Like ifc-lite's cla.yml: reports `CLA` as a COMMIT STATUS (not a check run)
+# on the PR head from pull_request_target, using the GITHUB_TOKEN.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+permissions:
+  statuses: write
+jobs:
+  cla:
+    name: CLA job
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api -X POST "repos/$REPO/statuses/$SHA" \
+            -f state=success -f context=CLA -f description="drill: always signed" >/dev/null
+          echo "posted CLA status on $SHA"

@@ -1,8 +1,10 @@
 name: CLA
 # Like ifc-lite's cla.yml: reports `CLA` as a COMMIT STATUS (not a check run)
-# on the PR head from pull_request_target, using the GITHUB_TOKEN.
+# on the PR head, using the GITHUB_TOKEN. ifc-lite uses pull_request_target;
+# that trigger hit startup_failure in this org's new repo, and the drill only
+# needs the status-vs-check-run shape, so this uses pull_request.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 permissions:
   statuses: write

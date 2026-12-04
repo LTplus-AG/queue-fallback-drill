@@ -1,0 +1,17 @@
+name: CI
+# Required check that runs on BOTH pull_request and merge_group,
+# like ifc-lite's `Build + WASM + Rust + Node`.
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build + Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 20 && bash scripts/check.sh
